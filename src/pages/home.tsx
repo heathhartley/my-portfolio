@@ -66,7 +66,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-4xl font-bold mb-4">
+          <h1 className="text-2xl font-bold mb-4">
             Hi, I'm Heath Hartley
           </h1>
           <h2 className="text-muted-foreground mb-6">
@@ -125,21 +125,34 @@ export default function Home() {
       </section>
 
       {/* METRICS */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {[
-          ["700K+", "Docs / Month"],
-          ["70%", "Manual Reduction"],
-          ["25%", "Faster Delivery"],
-          ["17%", "Latency Improvement"],
-        ].map(([value, label]) => (
-          <Card key={label} className="text-center">
-            <CardContent>
-              <h3 className="text-3xl font-bold mb-2">{value}</h3>
-              <p className="text-sm text-muted-foreground">{label}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+    <section className="grid grid-cols-2 md:grid-cols-4 gap-6">
+    {[
+        { value: "700K+", label: "Docs / Month", color: "bg-blue-400", bgClass: "bg-blue-200" },
+        { value: "70%", label: "Manual Reduction", color: "bg-green-400", bgClass: "bg-green-200" },
+        { value: "25%", label: "Faster Delivery", color: "bg-purple-400", bgClass: "bg-purple-200" },
+        { value: "17%", label: "Latency Improvement", color: "bg-orange-400", bgClass: "bg-orange-200" },
+    ].map(({ value, label, color, bgClass }) => (
+        <Card
+        key={label}
+        className="relative overflow-hidden group cursor-pointer transition-transform transform hover:-translate-y-1 hover:scale-105 hover:shadow-lg"
+        >
+        {/* Subtle hover background */}
+        <div
+            className={`${bgClass} absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity rounded-xl`}
+        />
+
+        {/* Card content */}
+        <CardContent className="relative z-10 text-center">
+            <h3 className={`text-1xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-br ${color} group-hover:brightness-125 transition-all`}>
+            {value}
+            </h3>
+
+        <p className="text-1xl text-muted-foreground">{label}</p>
+        </CardContent>
+        </Card>
+    ))}
+    </section>
+
 
       {/* WHAT I DO */}
       <section>
@@ -152,8 +165,8 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Production AI systems using AWS Bedrock, document
-                processing pipelines, and prompt optimization.
+                Build production AI systems using pipelines, autonomous agents, large language models (LLMs), 
+                and prompt optimization for reliable and scalable workflows
               </CardDescription>
             </CardContent>
           </Card>
@@ -165,8 +178,8 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                Serverless and microservice architectures on AWS
-                using Lambda, DynamoDB, and CDK.
+                Serverless, event-driven, microservice architectures on AWS 
+                using Lambda, S3, DynamoDB, API Gateway, SQS, SNS, and CDK
               </CardDescription>
             </CardContent>
           </Card>

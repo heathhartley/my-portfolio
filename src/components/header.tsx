@@ -29,9 +29,9 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(false)}
             className="hover:opacity-70 transition-opacity"
           >
-            <h1 className="text-foreground text-lg font-medium">
-              Heath Hartley
-            </h1>
+<h1 className="text-2xl md:text-3xl font-bold text-foreground font-header">
+  Heath Hartley
+</h1>
           </Link>
 
           {/* Desktop Navigation */}

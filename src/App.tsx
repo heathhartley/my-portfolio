@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import Header from "./header";
+import Header from "./components/header";
 import AboutMe from "./pages/aboutme";
 import Home from "./pages/home";
 import Projects from "./pages/projects";

@@ -70,4 +70,17 @@ export default defineConfig([
     },
   },
 ])
+
 ```
+
+
+https://dw9vwdaiytrvt.cloudfront.net/
+
+aws cloudfront create-invalidation --distribution-id --paths "/*"
+
+npm run build && aws s3 sync ./dist s3://your-bucket-name --delete
+
+npm run build
+
+aws config
+

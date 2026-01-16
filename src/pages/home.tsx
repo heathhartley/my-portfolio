@@ -25,7 +25,7 @@ export default function Home() {
   const terminalLines = [
     "> Initializing system...",
     "> Loading profile: Heath_Hartley.exe",
-    "> AI Systems Engineer | AWS Certified",
+    "> AI Systems Engineer | AWS AI Certified",
     "> Processing 700,000+ documents/month",
     "> Reduced manual review by 70%",
     "> System optimization: -13% latency",
@@ -70,7 +70,7 @@ export default function Home() {
             Hi, I'm Heath Hartley
           </h1>
           <h2 className="text-muted-foreground mb-6">
-            Software Engineer – AI Systems | AWS Certified
+            Software Engineer – AI Systems | AWS AI Certified
           </h2>
           <p className="max-w-xl text-muted-foreground mb-8">
             I build scalable AI-powered systems that process massive

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, Briefcase, Target , GraduationCap } from 'lucide-react';
+import { Mail, MapPin, Briefcase, Target , GraduationCap } from 'lucide-react';
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/card';

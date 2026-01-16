@@ -20,7 +20,8 @@ export default function HowIMadeThis() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          Building this portfolio was an exercise in modern web development best practices. I wanted something visually appealing, performant, maintainable, and that showcased my technical skills.
+          {/* Building this portfolio was an exercise in modern web development best practices. I wanted something visually appealing, performant, maintainable, and that showcased my technical skills. */}
+        I built this portfolio as an exercise in modern web development and AWS best practices — creating a fast, maintainable, and visually engaging site that costs less than $1 to host.
         </motion.p>
       </section>
 
@@ -33,37 +34,36 @@ export default function HowIMadeThis() {
         <div className="grid md:grid-cols-2 gap-6">
           {[
             {
-              title: 'React & TypeScript',
-              desc: 'Core framework with type safety and excellent developer experience.',
-              badges: ['React 18', 'TypeScript', 'Hooks'],
+                title: 'React, TypeScript & Tailwind',
+                desc: 'Core frontend stack providing type safety, excellent developer experience, and utility-first styling for fast, responsive UI.',
+                badges: ['React 18', 'TypeScript', 'Tailwind v4', 'Responsive', 'Hooks'],
             },
             {
-              title: 'Tailwind CSS',
-              desc: 'Utility-first CSS framework for rapid styling and responsive design.',
-              badges: ['Tailwind v4', 'Custom Theme', 'Responsive'],
+                title: 'AWS',
+                desc: 'Hosting and cloud infrastructure for a fast, scalable, and cost-efficient portfolio.',
+                badges: ['S3', 'CloudFront', 'Serverless'],
             },
             {
-              title: 'Lucide React',
-              desc: 'Lightweight, tree-shakeable icon library for cohesive visual language.',
-              badges: ['SVG Icons', 'Customizable', 'Accessible'],
+                title: 'GitHub Actions',
+                desc: 'Automated CI/CD workflows for testing, building, and deploying the site.',
+                badges: ['CI/CD', 'Automation', 'Workflow'],
             },
             {
-              title: 'Component Library',
-              desc: 'Custom reusable UI components following shadcn/ui patterns.',
-              badges: ['Reusable', 'Accessible', 'Customizable'],
+                title: 'Performance & Cost Optimization',
+                desc: 'Built for speed and efficiency, keeping hosting costs under $1 while following modern web best practices.',
+                badges: ['Optimized', 'Fast Loading', 'Cost-Efficient', 'Best Practices'],
             },
-          ].map(stack => (
+            ].map(stack => (
             <Card key={stack.title}>
-              <CardHeader>
-                <CardTitle>{stack.title}</CardTitle>
-                <CardDescription>{stack.desc.split('.')[0]}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">{stack.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {stack.badges.map(b => <Badge key={b}>{b}</Badge>)}
-                </div>
-              </CardContent>
+                <CardHeader>
+                    <CardTitle>{stack.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground mb-4">{stack.desc}</p>
+                    <div className="flex flex-wrap gap-2">
+                    {stack.badges.map(b => <Badge key={b}>{b}</Badge>)}
+                    </div>
+                </CardContent>
             </Card>
           ))}
         </div>
@@ -79,28 +79,33 @@ export default function HowIMadeThis() {
           {[
             {
               number: '1',
-              title: 'Planning & Design',
-              desc: 'Sketched structure and pages (Home, About, How I Made This). Focused on clean, content-first design.',
+              title: 'Planning',
+              desc: 'Defined the approach to build a full-featured, modern portfolio website for under $1 hosting cost.',
             },
             {
               number: '2',
-              title: 'Setting Up the Foundation',
-              desc: 'Initialized project with TypeScript + Tailwind. Set up navigation using React state.',
+              title: 'Designing',
+              desc: 'Created wireframes and page structure (Home, About, How I Made This) in Figma, focusing on clean, content-first design.',
             },
             {
               number: '3',
-              title: 'Building Components',
-              desc: 'Created reusable Cards, Buttons, Badges. Ensured consistency across pages.',
+              title: 'Setting Up the Foundation',
+              desc: 'Initialized a React project with TypeScript and Tailwind CSS, establishing the core frontend stack for maintainable, responsive UI.',
             },
             {
               number: '4',
-              title: 'Content Creation',
-              desc: 'Populated pages with meaningful content, professional experience, skills, and project highlights.',
+              title: 'Building the Web App',
+              desc: 'Developed reusable components such as Cards, Buttons, and Badges, and populated pages with portfolio content including skills, projects, and experience.',
             },
             {
               number: '5',
-              title: 'Responsive Design',
-              desc: 'Ensured mobile-first responsiveness. Navigation transforms to mobile menu and content reflows smoothly.',
+              title: 'Deploying the Web App',
+              desc: 'Provisioned AWS infrastructure (S3, CloudFront) to host the website securely, cost-efficiently, and globally accessible.',
+            },
+            {
+              number: '6',
+              title: 'Implementing CI/CD',
+              desc: 'Set up GitHub Actions workflows for automated testing, building, and continuous deployment to AWS.',
             },
           ].map(step => (
             <Card key={step.number}>
@@ -124,29 +129,25 @@ export default function HowIMadeThis() {
       <section>
         <div className="flex items-center gap-3 mb-6">
           <Zap className="text-primary" size={28} />
-          <h2>Key Features & Decisions</h2>
+          <h2>Future Enhancements</h2>
         </div>
         <div className="space-y-4">
           {[
             {
-              title: 'Single Page Application',
-              desc: 'Client-side routing keeps bundle size small and provides instant transitions.',
+              title: 'Custom Domain',
+              desc: 'Add a professional custom domain using AWS Route 53.',
             },
             {
-              title: 'Mobile-First Design',
-              desc: 'All components built mobile-first, enhanced for larger screens.',
+              title: 'Contact Form',
+              desc: 'Implement serverless forms via lambda for inquiries and user feedback.',
             },
             {
-              title: 'Performance Optimized',
-              desc: 'Used React best practices and Tailwind JIT for optimal performance.',
+              title: 'Analytics & Tracking',
+              desc: 'Integrate analytics to monitor traffic and user engagement.',
             },
             {
-              title: 'Accessible & Semantic',
-              desc: 'Proper HTML semantics and keyboard navigation for WCAG compliance.',
-            },
-            {
-              title: 'Maintainable Code',
-              desc: 'Logical file organization, TypeScript, consistent naming conventions.',
+              title: 'Dark Mode & Theme Toggle',
+              desc: 'Support light/dark themes for improved accessibility and UX.',
             },
           ].map(feature => (
             <Card key={feature.title}>
@@ -164,6 +165,7 @@ export default function HowIMadeThis() {
         </div>
       </section>
 
+
       {/* LESSONS LEARNED */}
       <section>
         <div className="flex items-center gap-3 mb-6">
@@ -173,17 +175,18 @@ export default function HowIMadeThis() {
         <Card>
           <CardContent className="pt-6 space-y-4">
             <p className="text-muted-foreground">
-              Simplicity matters: avoided full routing/state libraries for a small, maintainable site.
+              Thoughtful planning keeps projects on track and ensures time is spent on what matters most.
             </p>
             <p className="text-muted-foreground">
-              Component-based architecture allowed reuse of Cards and Badges across pages, saving time and ensuring consistency.
+              Serverless architectures make deployment and scaling simple, while keeping costs low.
             </p>
             <p className="text-muted-foreground">
-              Good software is about choosing the right tools and executing with care, not just using the latest tech.
+              CI/CD pipelines streamline updates, reduce manual errors, and make continuous delivery sustainable.
             </p>
           </CardContent>
         </Card>
       </section>
+
     </div>
   );
 }

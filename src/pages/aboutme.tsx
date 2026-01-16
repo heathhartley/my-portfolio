@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, Briefcase, GraduationCap } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Briefcase, Target , GraduationCap } from 'lucide-react';
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/card';
 import { Button } from '../components/button';
 
@@ -27,17 +29,30 @@ export default function About() {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <Button className="gap-2">
-              <Github size={18} />
-              GitHub
+             <Button
+                variant="default"
+                className="gap-2"
+                onClick={() => window.open("https://github.com/heathhartley/my-portfolio", "_blank")}
+                >
+                <FaGithub size={20} />
+                GitHub
             </Button>
-            <Button variant="outline" className="gap-2">
-              <Linkedin size={18} />
-              LinkedIn
+            <Button 
+                variant="outline" className="gap-2" 
+                onClick={() => window.open("https://www.linkedin.com/in/heathhartley/", "_blank")}>
+                <FaLinkedin size={18} />
+                LinkedIn
             </Button>
-            <Button variant="outline" className="gap-2">
-              <Mail size={18} />
-              Email
+            <Button
+            variant="outline"
+            className="gap-2"
+            onClick={(e) => {
+                e.preventDefault(); // prevent any default behavior
+                window.location.href = "mailto:heathhartley55@gmail.com";
+            }}
+            >
+            <Mail size={18} />
+            Email
             </Button>
           </div>
         </motion.div>
@@ -60,7 +75,7 @@ export default function About() {
 
           <Card>
             <CardHeader>
-              <Briefcase />
+              <Target />
               <CardTitle>Focus</CardTitle>
             </CardHeader>
             <CardContent>

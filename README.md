@@ -1,86 +1,59 @@
-# React + TypeScript + Vite
+# Portfolio Website on AWS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the infrastructure and deployment code for my personal portfolio website hosted on AWS.
 
-Currently, two official plugins are available:
+The site is a **static frontend** served from **Amazon S3**, distributed globally using **CloudFront**, secured with **HTTPS via ACM**, and routed using **Route 53**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🏗 Architecture Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Amazon S3**
+  - Stores the built frontend assets (`dist/`)
+  - Bucket is private (no public access)
 
-## Expanding the ESLint configuration
+- **Amazon CloudFront**
+  - Serves the site globally with low latency
+  - Uses Origin Access Control (OAC) to securely access S3
+  - Redirects HTTP → HTTPS
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **AWS Certificate Manager (ACM)**
+  - Provides TLS certificate for `heathhartley.com`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Amazon Route 53**
+  - Manages DNS for `heathhartley.com`
+  - Alias A record points to the CloudFront distribution
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📦 Frontend Deployment
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The frontend is built and deployed automatically using AWS CDK:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- On every `cdk deploy`:
+  1. Runs `npm install`
+  2. Runs `npm run build`
+  3. Uploads the `dist/` folder to S3
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+This is handled via `BucketDeployment` with Docker-based bundling to ensure consistent builds.
 
-```
+---
+
+## 🧱 CDK Stacks
+
+Stacks are designed to be **deployable independently**.
+
+### `FrontendStack`
+- Creates the S3 bucket
+- Builds the frontend
+- Uploads build artifacts to S3
+
+### `WebHostingStack`
+- Looks up the Route 53 hosted zone
+- Creates or imports an ACM certificate
+- Creates or imports a CloudFront distribution
+- Creates a Route 53 alias record pointing to CloudFront
 
 
-https://dw9vwdaiytrvt.cloudfront.net/
-
-aws cloudfront create-invalidation --distribution-id --paths "/*"
-
-npm run build && aws s3 sync ./dist s3://your-bucket-name --delete
-
-npm run build
-
-aws config
+---
 

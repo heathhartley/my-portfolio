@@ -2,18 +2,32 @@
 import * as cdk from 'aws-cdk-lib';
 import { BackendStack } from '../lib/backend-stack';
 import { FrontendStack } from '../lib/frontend-stack';
+import { WebHostingStack } from '../lib/web-hosting-stack';
 
 const app = new cdk.App();
+const sitePath = '../frontend'; 
 
-const backend = new BackendStack(app, 'BackendStack', {
-  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
-});
+const env = { account: process.env.CDK_DEFAULT_ACCOUNT, region: 'us-east-1' };
+
+const backend = new BackendStack(app, 'BackendStack', { env });
 
 const frontend = new FrontendStack(app, 'FrontendStack', {
-  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
+  env,
+  sitePath,
 });
 
-// Optional: output Lambda Function URL
-new cdk.CfnOutput(frontend, 'LambdaFunctionUrl', {
+const domainName = 'heathhartley.com';
+const cloudFrontDistributionId = process.env.CLOUDFRONT_ID;
+const certificateArn = process.env.CERT_ARN;
+
+new WebHostingStack(app, 'WebHostingStack', {
+  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: env.region },
+  domainName,
+  cloudFrontDistributionId,
+  certificateArn,
+});
+
+// output: backend Lambda URL
+new cdk.CfnOutput(app, 'LambdaFunctionUrl', {
   value: backend.functionUrl,
 });

@@ -21,7 +21,7 @@ export class BackendStack extends Stack {
       new subscriptions.EmailSubscription('heathhartley22@gmail.com')
     );
 
-    // Lambda (Python)
+    // Lambda
     this.fn = new lambda.Function(this, 'PublisherLambda', {
       runtime: lambda.Runtime.PYTHON_3_11,        
       handler: 'lambda_function.lambda_handler', 

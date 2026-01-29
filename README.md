@@ -1,8 +1,16 @@
 # Portfolio Website on AWS
 
-This repository contains the infrastructure and deployment code for my personal portfolio website hosted on AWS.
+This repository contains the frontend, infrastructure and deployment code for my personal portfolio website hosted on AWS.
 
 The site is a **static frontend** served from **Amazon S3**, distributed globally using **CloudFront**, secured with **HTTPS via ACM**, and routed using **Route 53**.
+
+---
+
+## 📦 Frontend
+
+The frontend is a **React application** that is built and deployed automatically using AWS CDK.
+
+Adding CI/CD Pipeline to handle automatic deployments. 
 
 ---
 
@@ -24,18 +32,6 @@ The site is a **static frontend** served from **Amazon S3**, distributed globall
   - Manages DNS for `heathhartley.com`
   - Alias A record points to the CloudFront distribution
 
----
-
-## 📦 Frontend Deployment
-
-The frontend is built and deployed automatically using AWS CDK:
-
-- On every `cdk deploy`:
-  1. Runs `npm install`
-  2. Runs `npm run build`
-  3. Uploads the `dist/` folder to S3
-
-This is handled via `BucketDeployment` with Docker-based bundling to ensure consistent builds.
 
 ---
 
